@@ -1,0 +1,370 @@
+/* ==========================================================================
+   第二章:GC-MS 辅助反打与主韵保留(SceneGcms)
+   ========================================================================== */
+
+.scene--gcms .gcms-grid {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 292px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 14px;
+  height: 100%;
+}
+
+/* 左列:标题 + 两类人工信息 */
+.gcms-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gcms-left header {
+  margin-bottom: 2px;
+}
+
+.gcms-human {
+  padding: 12px 16px;
+}
+
+.gcms-human-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* 中列:图谱面板 */
+.gcms-chart-panel {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gcms-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gcms-chart-head .panel-title {
+  margin: 0;
+}
+
+.gcms-parse {
+  padding: 7px 18px;
+  font-size: 13px;
+}
+
+.gcms-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 8px;
+}
+
+.gcms-baseline {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.gcms-target {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.gcms-layer {
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.gcms-layer--mono {
+  fill: rgba(130, 147, 136, 0.26);
+  stroke: var(--sage);
+}
+.gcms-layer--floral {
+  fill: rgba(199, 167, 157, 0.3);
+  stroke: var(--rose);
+}
+.gcms-layer--woody {
+  fill: rgba(180, 155, 114, 0.26);
+  stroke: var(--gold);
+}
+.gcms-layer--musk {
+  fill: rgba(60, 74, 67, 0.2);
+  stroke: var(--ink-soft);
+}
+/* 「尚未解释」层:虚线描边,不依赖纯颜色区分 */
+.gcms-layer--unknown {
+  fill: rgba(39, 51, 46, 0.08);
+  stroke: rgba(39, 51, 46, 0.5);
+  stroke-dasharray: 4 3;
+}
+
+/* 图例 */
+.gcms-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.gcms-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+}
+
+.gcms-sw {
+  width: 16px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.gcms-sw--mono { background: rgba(130, 147, 136, 0.55); }
+.gcms-sw--floral { background: rgba(199, 167, 157, 0.65); }
+.gcms-sw--woody { background: rgba(180, 155, 114, 0.6); }
+.gcms-sw--musk { background: rgba(60, 74, 67, 0.5); }
+.gcms-sw--unknown {
+  background: rgba(39, 51, 46, 0.08);
+  border: 1px dashed rgba(39, 51, 46, 0.5);
+}
+
+/* 右列:建议保留范围 */
+.gcms-retention {
+  padding: 14px 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.gcms-note {
+  margin: 0 0 10px;
+}
+
+.gcms-ret-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gcms-ret-list li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  font-size: 12.5px;
+  align-items: baseline;
+}
+
+.gcms-ret-list .k {
+  color: var(--sage-deep);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.gcms-ret-list .v {
+  color: var(--ink);
+}
+
+.gcms-foot {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--sage-deep);
+  border-top: 1px dashed var(--line);
+  padding-top: 9px;
+}
+
+/* 底部:三版本切换 + 结构条带 + 估价 */
+.gcms-versions {
+  grid-column: 1 / -1;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+
+.gcms-ver-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.gcms-ver {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 6px 12px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.gcms-ver strong {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gcms-ver .blurb {
+  font-size: 10px;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+.gcms-ver.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.gcms-bands {
+  display: flex;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.gcms-band {
+  flex-basis: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gcms-band em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--paper);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.gcms-band--aldehyde { background: var(--sand); }
+.gcms-band--aldehyde em { color: var(--ink-soft); }
+.gcms-band--floral { background: var(--rose); }
+.gcms-band--sweet { background: var(--gold); }
+.gcms-band--woody { background: var(--sage); }
+.gcms-band--musk { background: var(--ink-soft); }
+
+.gcms-price {
+  text-align: right;
+  min-width: 108px;
+}
+
+.gcms-price-label {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--sage-deep);
+  letter-spacing: 0.08em;
+}
+
+.gcms-price-value {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.gcms-price-value [data-c2-price] {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+
+/* 静态(reduced-motion)模式:网格不再占满绝对定位场景高度,内容自然展开 */
+.is-static .scene--gcms .gcms-grid {
+  height: auto;
+  overflow: visible;
+}
+
+/* ------------------------------ 手机端布局 ------------------------------- */
+
+@media (max-width: 768px) {
+  .scene--gcms .gcms-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 10px;
+    overflow-y: auto;
+    align-content: start;
+  }
+
+  .scene--gcms .scene-sub {
+    display: none;
+  }
+
+  .gcms-human,
+  .gcms-chart-panel,
+  .gcms-retention {
+    padding: 10px 12px;
+  }
+
+  .gcms-human-text {
+    font-size: 12px;
+  }
+
+  .gcms-parse {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .gcms-ret-list li {
+    grid-template-columns: 88px 1fr;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .gcms-foot {
+    font-size: 11px;
+  }
+
+  .gcms-versions {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .gcms-bands {
+    height: 22px;
+  }
+
+  .gcms-band em {
+    display: none;
+  }
+
+  .gcms-price {
+    text-align: left;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .gcms-price-value {
+    margin: 0;
+  }
+
+  .is-static .scene--gcms .gcms-grid {
+    overflow: visible;
+  }
+}

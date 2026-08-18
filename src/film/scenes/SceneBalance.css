@@ -1,0 +1,451 @@
+/* ==========================================================================
+   第四章:协调与平衡(SceneBalance)
+   左侧卡通调香师(低饱和 SVG 几何形)+ 右侧 Before/After 香气结构曲线
+   ========================================================================== */
+
+.bal-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 26px;
+  height: 100%;
+}
+
+.bal-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bal-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* -------------------------------- 调香师 ---------------------------------- */
+
+.bal-perfumer-zone {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bal-perfumer {
+  position: relative;
+  width: 236px;
+}
+
+.bal-perfumer-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 想法气泡:同一位置依次出现,编舞层逐个点亮 */
+.bal-bubbles {
+  position: absolute;
+  left: 118px;
+  top: -56px;
+  width: 140px;
+  height: 82px;
+}
+
+.bal-bubble {
+  position: absolute;
+  left: 10px;
+  bottom: 16px;
+  display: inline-block;
+  background: #fffdf8;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  transform-origin: 18% 100%;
+  white-space: nowrap;
+}
+
+.bal-bubble::before,
+.bal-bubble::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #fffdf8;
+  border: 1px solid var(--line-strong);
+}
+
+.bal-bubble::before {
+  left: 6px;
+  bottom: -10px;
+  width: 9px;
+  height: 9px;
+}
+
+.bal-bubble::after {
+  left: -4px;
+  bottom: -21px;
+  width: 5px;
+  height: 5px;
+}
+
+/* 角色部件配色:实验服 paper/sand、皮肤 rose 淡化、头发 ink */
+.bal-skin {
+  fill: var(--rose);
+  fill-opacity: 0.6;
+}
+
+.bal-hair {
+  fill: var(--ink);
+}
+
+.bal-coat {
+  fill: var(--paper);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.bal-coat-seam {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.bal-collar {
+  fill: var(--sand);
+  stroke: var(--line);
+  stroke-width: 0.75;
+}
+
+.bal-btn {
+  fill: var(--gold);
+}
+
+.bal-sleeve-o {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.bal-sleeve-i {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.bal-strip {
+  fill: #fffdf8;
+  stroke: var(--line-strong);
+  stroke-width: 0.75;
+}
+
+.bal-strip-mark {
+  stroke: var(--sage);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.bal-blush {
+  fill: var(--rose);
+  fill-opacity: 0.35;
+}
+
+.bal-brow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.bal-nose {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.bal-mouth {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* 眨眼:唯一常开的 CSS 微动画 */
+.bal-eye {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bal-blink 4.6s ease-in-out infinite;
+}
+
+@keyframes bal-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+.stage.is-paused .bal-eye {
+  animation-play-state: paused;
+}
+
+/* ------------------------------ 香气结构曲线 ------------------------------- */
+
+.bal-curves {
+  padding: 14px 18px 12px;
+}
+
+.bal-curve-stack {
+  position: relative;
+  aspect-ratio: 560 / 200;
+}
+
+.bal-curve-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bal-curve-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bal-baseline {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.bal-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.bal-line--before {
+  stroke: var(--rose);
+}
+
+.bal-line--after {
+  stroke: var(--sage-deep);
+}
+
+.bal-curve-tag {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  padding: 2px 9px;
+}
+
+.bal-curve-tag--before {
+  color: var(--rose);
+  border-color: rgba(199, 167, 157, 0.6);
+}
+
+.bal-curve-tag--after {
+  color: var(--sage-deep);
+  border-color: rgba(130, 147, 136, 0.6);
+}
+
+.bal-axis {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px 0;
+  border-top: 1px dashed var(--line);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--sage-deep);
+}
+
+/* ------------------------------- 结论与调整 ------------------------------- */
+
+.bal-bottom {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.bal-notes,
+.bal-adjs {
+  padding: 12px 16px;
+  min-width: 0;
+}
+
+.bal-notes ul,
+.bal-adjs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bal-notes li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.bal-check {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  align-self: center;
+}
+
+.bal-check path {
+  fill: none;
+  stroke: var(--sage-deep);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bal-adjs li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.bal-adjs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ------------------------------ 静态(减少动态) ---------------------------- */
+
+.is-static .bal-curve-stack {
+  aspect-ratio: auto;
+}
+
+.is-static .bal-curve-layer {
+  position: static;
+}
+
+.is-static .bal-curve-layer svg {
+  height: auto;
+  aspect-ratio: 560 / 200;
+}
+
+.is-static .bal-perfumer {
+  position: static;
+}
+
+.is-static .bal-bubbles {
+  position: static;
+  display: flex;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.is-static .bal-bubble {
+  position: static;
+}
+
+.is-static .bal-bubble::before,
+.is-static .bal-bubble::after {
+  display: none;
+}
+
+/* -------------------------------- 手机端 ---------------------------------- */
+
+@media (max-width: 768px) {
+  .bal-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  .bal-left {
+    gap: 6px;
+  }
+
+  .bal-perfumer-zone {
+    flex: none;
+    height: 208px;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-left: 8px;
+  }
+
+  .bal-perfumer {
+    width: 128px;
+  }
+
+  .bal-bubbles {
+    left: 92px;
+    top: -42px;
+    width: 110px;
+    height: 60px;
+  }
+
+  .bal-bubble {
+    font-size: 13px;
+    padding: 5px 12px;
+    bottom: 12px;
+  }
+
+  .bal-right {
+    gap: 10px;
+  }
+
+  .bal-curves {
+    padding: 12px 14px 10px;
+  }
+
+  .bal-bottom {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .bal-notes,
+  .bal-adjs {
+    padding: 10px 14px;
+  }
+
+  .bal-notes li {
+    font-size: 12px;
+  }
+
+  .bal-adjs li {
+    font-size: 11px;
+  }
+
+  .scene--balance .scene-caption {
+    position: static;
+    max-width: none;
+    margin-top: 6px;
+  }
+}

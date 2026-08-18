@@ -1,0 +1,291 @@
+/* ============================== 第三章:闪点预测与工艺 ============================== */
+
+.scene--flash {
+  display: flex;
+  flex-direction: column;
+}
+
+.flash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.flash-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.flash-open {
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+.flash-panel {
+  flex: 1;
+  min-height: 0;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 20px;
+}
+
+/* -------------------------------- 配方表 ---------------------------------- */
+
+.flash-formula {
+  padding: 14px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.flash-total {
+  margin: -4px 0 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+
+.flash-ing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flash-ing-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 1fr 46px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.ing-name {
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ing-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.ing-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--sage), var(--gold));
+}
+
+.ing-pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.flash-formula-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed var(--line);
+}
+
+.flash-sum {
+  font-size: 12.5px;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.flash-predict {
+  padding: 7px 22px;
+  font-size: 13px;
+}
+
+/* -------------------------------- 右列 ------------------------------------ */
+
+.flash-right {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.flash-result {
+  padding: 14px 18px;
+}
+
+.flash-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.flash-value {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.flash-value .unit {
+  font-size: 22px;
+  color: var(--gold);
+  margin-left: 2px;
+}
+
+.flash-meta {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.flash-conclusion {
+  color: var(--ink);
+  border-top: 1px dashed var(--line);
+  padding-top: 6px;
+  margin-top: 2px;
+}
+
+.flash-process {
+  padding: 14px 18px 12px;
+  min-height: 0;
+}
+
+.flash-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.flash-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.flash-steps .no {
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--gold);
+  min-width: 14px;
+  text-align: right;
+}
+
+.flash-why {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--sage-deep);
+}
+
+.flash-note {
+  display: inline-block;
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  color: var(--gold);
+  border: 1px solid rgba(180, 155, 114, 0.45);
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: 0.08em;
+}
+
+/* ------------------------------ 静态模式回退 ------------------------------- */
+/* 场景内没有绝对叠放的交叉淡入元素,只需把绝对定位的 caption 放回文档流 */
+
+.is-static .scene--flash .scene-caption {
+  position: static;
+  margin-top: 16px;
+  max-width: none;
+}
+
+/* ------------------------------ 手机端布局 -------------------------------- */
+
+@media (max-width: 768px) {
+  .scene--flash {
+    display: block;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sand) transparent;
+  }
+
+  .flash-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .flash-topbar {
+    padding-bottom: 0;
+  }
+
+  .flash-panel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .flash-right {
+    grid-template-rows: none;
+    gap: 12px;
+  }
+
+  .flash-ing-list li {
+    grid-template-columns: minmax(0, 1.4fr) 1fr 40px;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+
+  .flash-body {
+    gap: 14px;
+  }
+
+  .flash-value {
+    font-size: 40px;
+  }
+
+  .flash-value .unit {
+    font-size: 17px;
+  }
+
+  .flash-meta,
+  .flash-steps li {
+    font-size: 11.5px;
+  }
+
+  .scene--flash .scene-caption {
+    position: static;
+    margin-top: 14px;
+    max-width: none;
+  }
+}
